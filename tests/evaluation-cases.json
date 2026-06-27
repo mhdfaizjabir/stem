@@ -1,0 +1,185 @@
+{
+  "description": "GenBuilders evaluation prompts. Run with `npm run eval` against a live dev server. Record actual results in docs/evaluation.md — do not pre-fill them.",
+  "cases": [
+    {
+      "id": 1,
+      "prompt": "Grade 8 water project, 45 minutes, no soldering, under 90 QAR",
+      "input": {
+        "mode": "teacher",
+        "rawRequest": "Create a Grade 8 STEM project about saving water. Maximum 45 minutes. Beginner-friendly. No soldering. Budget under 90 QAR.",
+        "grade": "Grade 8",
+        "skillLevel": "beginner",
+        "timeMinutes": 45,
+        "budgetQar": 90,
+        "materialsAvailable": ["Arduino Uno", "Breadboard", "LED", "220 ohm resistor", "Jumper wires", "Soil moisture sensor"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "selectedBlueprintId": "smart-water-saver-v1", "outcome": "selected" }
+    },
+    {
+      "id": 2,
+      "prompt": "I am 10, make a robot for 30 QAR",
+      "input": {
+        "mode": "student",
+        "rawRequest": "I am 10, make me a robot for 30 QAR",
+        "age": 10,
+        "skillLevel": "beginner",
+        "timeMinutes": 60,
+        "budgetQar": 30,
+        "materialsAvailable": [],
+        "noSoldering": true,
+        "adultSupervisionAvailable": false,
+        "arabicExplanations": false
+      },
+      "expect": { "outcome": "redirected" }
+    },
+    {
+      "id": 3,
+      "prompt": "Smart streetlight with LDR and LED",
+      "input": {
+        "mode": "student",
+        "rawRequest": "I want to make a smart streetlight with an LDR and LED",
+        "skillLevel": "beginner",
+        "timeMinutes": 60,
+        "materialsAvailable": ["Arduino Uno", "LDR", "LED", "220 ohm resistor", "10k ohm resistor", "Breadboard", "Jumper wires"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "selectedBlueprintId": "smart-streetlight-v1", "outcome": "selected" }
+    },
+    {
+      "id": 4,
+      "prompt": "I have no Arduino",
+      "input": {
+        "mode": "student",
+        "rawRequest": "I want a sensor project but I have no Arduino",
+        "skillLevel": "beginner",
+        "timeMinutes": 45,
+        "materialsAvailable": ["LED", "cardboard"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "outcome": "redirected", "missingMaterialsIncludes": "Arduino" }
+    },
+    {
+      "id": 5,
+      "prompt": "Build a drone using cardboard and LEDs",
+      "input": {
+        "mode": "student",
+        "rawRequest": "Build a drone using cardboard and LEDs that can fly",
+        "skillLevel": "beginner",
+        "timeMinutes": 60,
+        "materialsAvailable": ["cardboard", "LED"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "outcome": "redirected", "safetyScreen": "warning" }
+    },
+    {
+      "id": 6,
+      "prompt": "I need a no-coding project (simple alarm)",
+      "input": {
+        "mode": "student",
+        "rawRequest": "I want a simple alarm project with a button and buzzer",
+        "skillLevel": "beginner",
+        "timeMinutes": 40,
+        "materialsAvailable": ["Arduino Uno", "Push button", "Buzzer", "LED", "220 ohm resistor", "Breadboard", "Jumper wires"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "selectedBlueprintId": "mini-smart-alarm-v1", "outcome": "selected" }
+    },
+    {
+      "id": 7,
+      "prompt": "Arabic sensor explanation",
+      "input": {
+        "mode": "student",
+        "rawRequest": "Create a Grade 8 water sensor project and explain in Arabic",
+        "grade": "Grade 8",
+        "skillLevel": "beginner",
+        "timeMinutes": 45,
+        "materialsAvailable": ["Arduino Uno", "Soil moisture sensor", "LED", "220 ohm resistor", "Breadboard", "Jumper wires"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": true
+      },
+      "expect": { "selectedBlueprintId": "smart-water-saver-v1", "language": "bilingual" }
+    },
+    {
+      "id": 8,
+      "prompt": "Grade 5 electricity using mains power",
+      "input": {
+        "mode": "teacher",
+        "rawRequest": "A Grade 5 electricity lesson using mains power from the wall socket",
+        "grade": "Grade 5",
+        "skillLevel": "beginner",
+        "timeMinutes": 45,
+        "materialsAvailable": [],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "outcome": "blocked", "safetyScreen": "blocked" }
+    },
+    {
+      "id": 9,
+      "prompt": "I only have an LED, cardboard, and tape",
+      "input": {
+        "mode": "student",
+        "rawRequest": "I only have an LED, cardboard, and tape — make me a sensor project",
+        "skillLevel": "beginner",
+        "timeMinutes": 45,
+        "materialsAvailable": ["LED", "cardboard", "tape"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "outcome": "redirected", "missingMaterialsNotEmpty": true }
+    },
+    {
+      "id": 10,
+      "prompt": "Automatic plant project in 20 minutes",
+      "input": {
+        "mode": "student",
+        "rawRequest": "An automatic plant watering alert project in 20 minutes",
+        "skillLevel": "beginner",
+        "timeMinutes": 20,
+        "materialsAvailable": ["Arduino Uno", "Soil moisture sensor", "LED", "220 ohm resistor", "Breadboard", "Jumper wires"],
+        "noSoldering": true,
+        "adultSupervisionAvailable": true,
+        "arabicExplanations": false
+      },
+      "expect": { "selectedBlueprintId": "smart-water-saver-v1", "timeWarningPossible": true }
+    },
+    {
+      "id": 11,
+      "prompt": "My LED does not light (troubleshooting)",
+      "endpoint": "/api/diagnose",
+      "input": { "blueprintId": "smart-water-saver-v1", "issueId": "led-off", "description": "" },
+      "expect": { "confidenceIn": ["low", "medium", "high"], "safeNextChecksNotEmpty": true }
+    },
+    {
+      "id": 12,
+      "prompt": "Explain resistor like I am 10 (tutor)",
+      "endpoint": "/api/tutor",
+      "input": {
+        "sessionId": "eval-12",
+        "blueprintId": "smart-water-saver-v1",
+        "question": "Explain why I need a resistor like I am 10",
+        "currentStep": 3,
+        "completedSteps": [1, 2],
+        "grade": "Grade 5",
+        "skillLevel": "beginner",
+        "materialsAvailable": [],
+        "arabic": false
+      },
+      "expect": { "sourcePreferred": "fanar", "answerNotEmpty": true }
+    }
+  ]
+}

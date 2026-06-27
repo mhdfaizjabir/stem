@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-06-27T05:24:12.204Z",
+  "baseUrl": "http://localhost:3000",
+  "arduinoCli": "unavailable",
+  "arduinoAvrCore": "unavailable",
+  "wokwiCli": "unavailable",
+  "wokwiToken": "absent",
+  "compile": {
+    "water": "UNAVAILABLE",
+    "streetlight": "UNAVAILABLE",
+    "alarm": "UNAVAILABLE"
+  },
+  "simulation": {
+    "streetlight": "UNAVAILABLE",
+    "water": "UNAVAILABLE",
+    "alarm": "UNAVAILABLE"
+  },
+  "summaries": {
+    "arduino": "",
+    "cores": "",
+    "wokwi": "",
+    "simulation": "Live Wokwi run skipped unless RUN_WOKWI_LIVE=1 and token/CLI are configured."
+  }
+}

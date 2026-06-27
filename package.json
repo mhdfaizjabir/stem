@@ -6,12 +6,28 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "node scripts/eval.mjs",
+    "eval:live": "node scripts/eval-live.mjs",
+    "eval:report": "node scripts/eval-report.mjs",
+    "eval:fixtures": "node scripts/eval-fixtures.mjs",
+    "smoke:fanar": "node scripts/smoke-fanar.mjs",
+    "smoke:hardware": "node scripts/smoke-hardware.mjs",
+    "compile:check": "node scripts/smoke-tools.mjs --compile-check",
+    "smoke:tools": "node scripts/smoke-tools.mjs"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.21.0",
     "next": "16.2.9",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -21,6 +37,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.9"
   }
 }
